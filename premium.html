@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium - App-lisan | Unlock Unlimited Arabic Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --bg: #ffffff;
+      --bg-light: #f8fafc;
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg-light);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 24px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      background: white;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .billing-toggle button {
+      padding: 12px 32px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .billing-toggle button.active {
+      background: var(--gradient);
+      color: white;
+    }
+
+    .save-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: var(--success);
+      color: white;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    /* Pricing Cards */
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+
+    .pricing-card {
+      background: white;
+      border-radius: 24px;
+      padding: 48px 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      position: relative;
+      transition: all 0.3s;
+      border: 3px solid transparent;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+    }
+
+    .pricing-card.premium {
+      border-color: var(--primary);
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .pricing-card.premium:hover {
+      transform: scale(1.05) translateY(-8px);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fbbf24;
+      color: #92400e;
+      padding: 8px 24px;
+      border-radius: 24px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(251,191,36,0.4);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+
+    .pricing-card.premium .card-header {
+      border-bottom-color: rgba(255,255,255,0.2);
+    }
+
+    .plan-name {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .price span {
+      font-size: 24px;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    .annual-price {
+      font-size: 16px;
+      margin-top: 8px;
+      opacity: 0.8;
+    }
+
+    .plan-description {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .features-list {
+      list-style: none;
+      margin: 32px 0;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: 16px;
+    }
+
+    .feature-item.highlight {
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px 0;
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .feature-item.disabled {
+      opacity: 0.4;
+    }
+
+    .btn-select {
+      width: 100%;
+      padding: 18px 32px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 16px;
+    }
+
+    .btn-free {
+      background: var(--bg-light);
+      color: var(--text);
+    }
+
+    .btn-free:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-premium {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .btn-premium:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .guarantee {
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .social-proof {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .pricing-card.premium .social-proof {
+      border-top-color: rgba(255,255,255,0.2);
+    }
+
+    /* Comparison Table */
+    .comparison-section {
+      background: white;
+      border-radius: 24px;
+      padding: 48px;
+      margin-bottom: 80px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+
+    .comparison-section h2 {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 48px;
+      font-weight: 800;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--bg-light);
+    }
+
+    .comparison-table th {
+      font-weight: 700;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .comparison-table td:first-child {
+      font-weight: 600;
+    }
+
+    .comparison-table td:not(:first-child) {
+      text-align: center;
+      font-size: 24px;
+    }
+
+    /* FAQ */
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto 80px;
+    }
+
+    .faq-section h2 {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 48px;
+      font-weight: 800;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 18px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item p {
+      margin-top: 16px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* Urgency Banner */
+    .urgency-banner {
+      background: var(--gradient);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 600;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.9; }
+    }
+
+    /* Trust Signals */
+    .trust-signals {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-icon {
+      font-size: 48px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .trust-text {
+      font-size: 14px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 40px;
+      }
+
+      .pricing-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-card.premium {
+        transform: scale(1);
+      }
+
+      .pricing-card.premium:hover {
+        transform: translateY(-8px);
+      }
+
+      .comparison-table {
+        font-size: 14px;
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 12px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Urgency Banner -->
+    <div class="urgency-banner">
+      🔥 Limited Time: Get 50% off your first month! Only 5 spots left at this price
+    </div>
+
+    <!-- Header -->
+    <header>
+      <h1>Choose Your Plan</h1>
+      <p class="subtitle">Start free. Upgrade anytime for unlimited access.</p>
+      
+      <div class="billing-toggle">
+        <button class="active" onclick="setBilling('monthly')">Monthly</button>
+        <button onclick="setBilling('annual')">
+          Annual
+          <span class="save-badge">Save 33%</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Trust Signals -->
+    <div class="trust-signals">
+      <div class="trust-item">
+        <span class="trust-icon">🔒</span>
+        <p class="trust-text">Secure Payment</p>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">💯</span>
+        <p class="trust-text">7-Day Refund</p>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">✓</span>
+        <p class="trust-text">Cancel Anytime</p>
+      </div>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="pricing-cards">
+      <!-- Free Card -->
+      <div class="pricing-card free-card">
+        <div class="card-header">
+          <h2 class="plan-name">Free Forever</h2>
+          <div class="price">
+            $0
+            <span>/month</span>
+          </div>
+          <p class="plan-description">Perfect to get started</p>
+        </div>
+
+        <ul class="features-list">
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>10 translations per day</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>100+ phrase dictionary</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>First 10 lessons</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Voice input & output</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Works offline</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Progress tracking</span>
+          </li>
+          <li class="feature-item disabled">
+            <span class="feature-icon">❌</span>
+            <span>Unlimited translations</span>
+          </li>
+          <li class="feature-item disabled">
+            <span class="feature-icon">❌</span>
+            <span>All 40 lessons</span>
+          </li>
+          <li class="feature-item disabled">
+            <span class="feature-icon">❌</span>
+            <span>AI conversation</span>
+          </li>
+          <li class="feature-item disabled">
+            <span class="feature-icon">❌</span>
+            <span>Advanced features</span>
+          </li>
+        </ul>
+
+        <button class="btn-select btn-free" onclick="location.href='index.html'">
+          Start Free
+        </button>
+        <p class="guarantee">No credit card required</p>
+      </div>
+
+      <!-- Premium Card -->
+      <div class="pricing-card premium">
+        <div class="popular-badge">⭐ MOST POPULAR</div>
+        
+        <div class="card-header">
+          <h2 class="plan-name">Premium</h2>
+          <div class="price" id="premiumPrice">
+            $7.99
+            <span>/month</span>
+          </div>
+          <p class="annual-price" id="annualNote" style="display: none;">
+            Billed $63.99 annually
+          </p>
+          <p class="plan-description">For serious Arabic learners</p>
+        </div>
+
+        <ul class="features-list">
+          <li class="feature-item highlight">
+            <span class="feature-icon">✅</span>
+            <span><strong>UNLIMITED translations</strong></span>
+          </li>
+          <li class="feature-item highlight">
+            <span class="feature-icon">✅</span>
+            <span><strong>ALL 40 lessons unlocked</strong></span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Everything in Free, plus:</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>AI conversation practice</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Pronunciation feedback</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Custom lesson plans</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Grammar correction</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Download flashcards</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Priority support</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Ad-free experience</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>API access</span>
+          </li>
+        </ul>
+
+        <button class="btn-select btn-premium" id="premiumBtn" onclick="upgradePremium()">
+          Get Premium
+        </button>
+        <p class="guarantee">💯 7-day money-back guarantee</p>
+        
+        <div class="social-proof">
+          ⭐⭐⭐⭐⭐ <strong>4.8/5</strong> from 250+ learners
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="comparison-section">
+      <h2>Feature Comparison</h2>
+      
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th style="text-align: left;">Feature</th>
+            <th>Free</th>
+            <th>Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Translations per day</td>
+            <td>10</td>
+            <td>∞</td>
+          </tr>
+          <tr>
+            <td>Lessons</td>
+            <td>10</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td>Phrase dictionary</td>
+            <td>✓</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Voice input/output</td>
+            <td>✓</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Works offline</td>
+            <td>✓</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>AI conversation practice</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Pronunciation feedback</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Custom lesson plans</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Grammar correction</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Download flashcards</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Priority support</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Ad-free</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>API access</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      
+      <details class="faq-item" open>
+        <summary>Can I switch plans later?</summary>
+        <p>Yes! Upgrade or downgrade anytime. No penalties or fees. If you upgrade, you'll get immediate access to all Premium features.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What happens if I cancel Premium?</summary>
+        <p>You'll keep access until your billing period ends, then automatically switch to the Free tier. Your progress is never lost!</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you offer refunds?</summary>
+        <p>Absolutely! 100% refund within 7 days, no questions asked. Just email us at support@app-lisan.com</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is the annual plan worth it?</summary>
+        <p>Yes! You save 33% compared to monthly billing. That's like getting 4 months free!</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I use Premium on multiple devices?</summary>
+        <p>Yes! Your Premium subscription works on all your devices - phone, tablet, computer. Just log in with the same account.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What payment methods do you accept?</summary>
+        <p>We accept all major credit cards (Visa, MasterCard, Amex), PayPal, and Apple Pay through our secure payment processor.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is my payment information secure?</summary>
+        <p>Yes! We use LemonSqueezy, a PCI-compliant payment processor. We never see or store your card details.</p>
+      </details>
+    </div>
+
+    <div style="text-align: center; margin: 60px 0;">
+      <a href="index.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">
+        ← Back to App
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let billingCycle = 'monthly';
+
+    function setBilling(cycle) {
+      billingCycle = cycle;
+      
+      // Update button states
+      document.querySelectorAll('.billing-toggle button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Update price display
+      const priceEl = document.getElementById('premiumPrice');
+      const annualNote = document.getElementById('annualNote');
+      const premiumBtn = document.getElementById('premiumBtn');
+      
+      if (cycle === 'monthly') {
+        priceEl.innerHTML = '$7.99<span>/month</span>';
+        annualNote.style.display = 'none';
+        premiumBtn.textContent = 'Get Premium Monthly';
+      } else {
+        priceEl.innerHTML = '$5.33<span>/month</span>';
+        annualNote.style.display = 'block';
+        premiumBtn.textContent = 'Get Premium Annual';
+      }
+    }
+
+    function upgradePremium() {
+      // In production, redirect to LemonSqueezy checkout
+      if (billingCycle === 'monthly') {
+        // window.location.href = 'https://yourstore.lemonsqueezy.com/checkout/buy/MONTHLY_VARIANT_ID';
+        alert('Redirecting to secure checkout for Monthly plan ($7.99/month)');
+      } else {
+        // window.location.href = 'https://yourstore.lemonsqueezy.com/checkout/buy/ANNUAL_VARIANT_ID';
+        alert('Redirecting to secure checkout for Annual plan ($63.99/year)');
+      }
+    }
+  </script>
+</body>
+</html>
